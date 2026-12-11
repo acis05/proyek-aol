@@ -41,3 +41,7 @@ TOKENS_FILE=/data/tokens.json
 Halaman Admin: `/admin`
 
 Default login aplikasi: `demo@aca-aol.id` / `1234`.
+
+
+## v3 Error Detail
+Jika Accurate mengembalikan HTTP 200 tetapi isi respons menyatakan gagal, aplikasi sekarang menampilkan batch gagal dan response asli Accurate, bukan hanya `HTTP 200`.

@@ -645,13 +645,21 @@ def api_import_project():
             })
             if not chunk_ok:
                 break
-        return jsonify({
+        response_payload = {
             "ok": failed_count == 0,
             "total": len(projects),
             "success": success_count,
             "failed": failed_count,
             "results": results,
-        })
+        }
+        if failed_count:
+            failed_batch = next((x for x in results if not x.get("ok")), None)
+            response_payload["message"] = "Accurate menolak data pada salah satu batch"
+            if failed_batch:
+                response_payload["failed_batch"] = failed_batch.get("batch")
+                response_payload["accurate_status"] = failed_batch.get("status")
+                response_payload["accurate_response"] = failed_batch.get("response")
+        return jsonify(response_payload)
     except Exception as exc:
         return jsonify({"ok": False, "message": str(exc)}), 400
 
