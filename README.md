@@ -50,3 +50,6 @@ Jika Accurate mengembalikan HTTP 200 tetapi isi respons menyatakan gagal, aplika
 - `runtime.txt` dihapus agar Railpack memilih versi Python yang tersedia/didukung otomatis.
 - Tidak perlu menambahkan `MISE_PYTHON_GITHUB_ATTESTATIONS=false`.
 - Start command tetap: `gunicorn app:app --bind 0.0.0.0:$PORT --timeout 120`
+
+## v5 Railway Python Fix
+`runtime.txt` sengaja disertakan dengan Python 3.12.12 agar file lama `runtime.txt` 3.13.1 di repository ikut tertimpa ketika source diperbarui.
