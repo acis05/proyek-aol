@@ -45,3 +45,8 @@ Default login aplikasi: `demo@aca-aol.id` / `1234`.
 
 ## v3 Error Detail
 Jika Accurate mengembalikan HTTP 200 tetapi isi respons menyatakan gagal, aplikasi sekarang menampilkan batch gagal dan response asli Accurate, bukan hanya `HTTP 200`.
+
+## v4 Railway Build Fix
+- `runtime.txt` dihapus agar Railpack memilih versi Python yang tersedia/didukung otomatis.
+- Tidak perlu menambahkan `MISE_PYTHON_GITHUB_ATTESTATIONS=false`.
+- Start command tetap: `gunicorn app:app --bind 0.0.0.0:$PORT --timeout 120`
